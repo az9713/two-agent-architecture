@@ -1,0 +1,34 @@
+id: github_repo_provisioning
+name: GitHub Repository Provisioning with Branch Protection
+description: Automatically provisions a new GitHub repository with standard branch
+  protection rules when a new engineering project is started.
+risk_level: medium
+parameters:
+- name: repo_name
+  type: string
+  description: The name of the new GitHub repository to create (e.g. my-new-project).
+  required: true
+- name: org_name
+  type: string
+  description: The GitHub organization under which the repository will be created.
+  required: true
+- name: description
+  type: string
+  description: A short description of the project/repository.
+  required: false
+- name: team_slug
+  type: string
+  description: The GitHub team slug to grant write access to the new repository.
+  required: false
+- name: visibility
+  type: string
+  description: 'Repository visibility: ''private'' or ''public''. Defaults to ''private''.'
+  required: false
+permissions:
+  allowed_roles:
+  - engineer
+  - engineering_manager
+  - devops
+  - admin
+  requires_approval: true
+  approver_role: engineering_manager

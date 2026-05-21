@@ -1,0 +1,39 @@
+id: p1_incident_oncall_page
+name: P1 Incident On-Call Page
+description: Pages the on-call engineer immediately when a P1 (critical) incident
+  is reported, providing incident details and a unique tracking ID.
+risk_level: high
+parameters:
+- name: incident_title
+  type: string
+  description: Short title or summary of the P1 incident.
+  required: true
+- name: incident_description
+  type: string
+  description: Detailed description of the incident, including symptoms and impact.
+  required: true
+- name: reporter_name
+  type: string
+  description: Full name of the person reporting the incident.
+  required: true
+- name: reporter_email
+  type: string
+  description: Email address of the reporter for follow-up communication.
+  required: true
+- name: affected_service
+  type: string
+  description: Name of the affected service or system.
+  required: true
+- name: escalation_notes
+  type: string
+  description: Any additional escalation context or steps already attempted.
+  required: false
+permissions:
+  allowed_roles:
+  - engineer
+  - manager
+  - ops
+  - sre
+  - admin
+  requires_approval: false
+  approver_role: admin

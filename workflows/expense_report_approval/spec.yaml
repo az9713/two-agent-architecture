@@ -1,0 +1,34 @@
+id: expense_report_approval
+name: Expense Report Approval
+description: Routes an expense report for manager approval when the total amount exceeds
+  $500.00.
+risk_level: medium
+parameters:
+- name: employee_id
+  type: string
+  description: The unique identifier of the employee submitting the expense report.
+  required: true
+- name: employee_name
+  type: string
+  description: Full name of the employee submitting the expense report.
+  required: true
+- name: expense_total
+  type: number
+  description: Total dollar amount of the expense report.
+  required: true
+- name: expense_description
+  type: string
+  description: Brief description or purpose of the expenses being reported.
+  required: true
+- name: receipts_attached
+  type: boolean
+  description: Whether supporting receipts have been attached to the report.
+  required: false
+permissions:
+  allowed_roles:
+  - employee
+  - manager
+  - finance
+  - admin
+  requires_approval: true
+  approver_role: manager

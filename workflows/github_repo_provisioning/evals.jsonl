@@ -1,0 +1,5 @@
+{"description": "Happy path: create a private repo with team access and all required fields", "inputs": {"repo_name": "payments-service", "org_name": "acme-corp", "description": "Microservice handling payment processing", "team_slug": "backend-engineers", "visibility": "private"}, "expected_status": "success"}
+{"description": "Happy path: create a public repo with no team slug and no description", "inputs": {"repo_name": "open-source-sdk", "org_name": "acme-corp", "visibility": "public"}, "expected_status": "success"}
+{"description": "Happy path: minimal required inputs only, defaults apply", "inputs": {"repo_name": "data-pipeline", "org_name": "acme-corp"}, "expected_status": "success"}
+{"description": "Error case: missing required parameter repo_name", "inputs": {"org_name": "acme-corp", "visibility": "private"}, "expected_status": "error"}
+{"description": "Error case: invalid visibility value provided", "inputs": {"repo_name": "infra-tools", "org_name": "acme-corp", "visibility": "internal"}, "expected_status": "error"}
